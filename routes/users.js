@@ -36,7 +36,7 @@ router.post("/", (req, res) => {
 // and must be strings that are not empty or only whitespace
 router.put("/:id", (req, res) => {
   const id = Number(req.params.id);
-  const { name, email } = req.body;
+  const { name, email } = req.body ?? {};
 
   const isNonEmptyString = (value) =>
     typeof value === "string" && value.trim().length > 0;
