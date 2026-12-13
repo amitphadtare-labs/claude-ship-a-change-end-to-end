@@ -33,11 +33,15 @@ router.post("/", (req, res) => {
 });
 
 // PUT /users/:id — update a user; name and email are required
+// and must be strings that are not empty or only whitespace
 router.put("/:id", (req, res) => {
   const id = Number(req.params.id);
   const { name, email } = req.body;
 
-  if (!name || !email) {
+  const isNonEmptyString = (value) =>
+    typeof value === "string" && value.trim().length > 0;
+
+  if (!isNonEmptyString(name) || !isNonEmptyString(email)) {
     return res.status(400).json({ error: "name and email are required" });
   }
 
